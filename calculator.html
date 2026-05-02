@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="WanderLux Australia — trip cost estimator in AUD. Preview Budget, Standard or Luxury pacing for Sydney, Gold Coast, Melbourne, Bali and more."
+    />
+    <meta name="keywords" content="trip calculator, WanderLux estimate, travel budget, honeymoon cost" />
+    <meta name="author" content="WanderLux Travel Agency" />
+    <title>Trip Cost Calculator — WanderLux</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body class="flex-page">
+    <a class="sr-only" href="#main-content">Skip to main content</a>
+
+    <div id="page-loader" aria-hidden="true">
+      <div class="loader-inner">
+        <div class="loader-plane" role="presentation"></div>
+        <p>WanderLux spreadsheets are aligning…</p>
+      </div>
+    </div>
+
+    <header class="site-header" data-open="false">
+      <div class="container navbar">
+        <a class="nav-brand" href="index.html">
+          <img src="images/favicon.svg" alt="" class="nav-brand-logo" width="38" height="38" decoding="async" />
+          WanderLux
+        </a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+          <span class="sr-only">Toggle navigation</span>
+          <span class="nav-toggle-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+        <div class="nav-links-wrap" id="primary-nav">
+          <ul class="nav-links">
+            <li><a data-nav href="index.html">Home</a></li>
+            <li><a data-nav href="services.html">Destinations</a></li>
+            <li><a data-nav href="calculator.html">Trip Calculator</a></li>
+            <li><a data-nav href="appointment.html">Appointments</a></li>
+            <li><a data-nav href="about.html">About</a></li>
+            <li><a data-nav href="contact.html">Contact</a></li>
+            <li><a data-nav href="calculator.html" class="nav-cta">Plan a trip</a></li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <header class="page-hero">
+        <div class="container">
+          <h1 data-aos="fade-up">Transparent trip pacing</h1>
+          <p data-aos="fade-up" data-aos-delay="80">
+            Built for Australians planning getaways across the country and to Bali-style favourites. Multiply indicative
+            per-day AUD rates by traveller count and nights, then layer a travel-style multiplier — no signup, coursework-friendly transparency.
+          </p>
+        </div>
+      </header>
+
+      <section class="section container" aria-labelledby="calc-heading">
+        <h2 id="calc-heading" class="sr-only">Trip cost estimator form</h2>
+        <div class="calculator-layout" data-aos="fade-up">
+          <form id="trip-calculator-form" class="calc-panel" novalidate>
+            <fieldset style="border: none; margin: 0; padding: 0">
+              <legend class="form-note" style="padding: 0; margin-bottom: 1rem; font-weight: 700">
+                Trip parameters — adjust freely; totals refresh live.
+              </legend>
+
+              <div class="form-row">
+                <label for="calc-destination">Destination</label>
+                <select id="calc-destination" name="destination" aria-describedby="dest-help"></select>
+                <p id="dest-help" class="form-note" style="margin: 0.35rem 0 0">
+                  Base rates are illustrative AUD per traveller per day — Sydney, Melbourne, Gold Coast, Bali et al.; adjust style for comfort tier.
+                </p>
+              </div>
+
+              <div class="form-row">
+                <label for="calc-travellers">Number of travellers</label>
+                <input id="calc-travellers" name="travellers" type="number" min="1" max="99" step="1" value="2" />
+              </div>
+
+              <div class="form-row">
+                <label for="calc-days">Number of days</label>
+                <input id="calc-days" name="days" type="number" min="1" max="45" step="1" value="7" />
+              </div>
+
+              <div class="form-row">
+                <label for="calc-style">Travel style</label>
+                <select id="calc-style" name="style" aria-describedby="style-help">
+                  <option value="budget">Budget — lean comfort, pragmatic routing</option>
+                  <option value="standard" selected>Standard — balanced pacing &amp; nicer seats where it counts</option>
+                  <option value="luxury">Luxury — private transfers, standout suites, concierge cadence</option>
+                </select>
+                <p id="style-help" class="form-note" style="margin: 0.35rem 0 0">
+                  Multipliers: Budget ×1 · Standard ×1.38 · Luxury ×1.88 relative to nightly base pacing.
+                </p>
+              </div>
+            </fieldset>
+          </form>
+
+          <aside class="calc-result-card" aria-live="polite" aria-relevant="additions text" data-aos="fade-left">
+            <div class="calc-result-label">Live estimate</div>
+            <div class="calc-total" id="calc-output-total">$0</div>
+            <div class="calc-summary" id="calc-output-message">
+              Adjust sliders to preview a humane sentence-ready quote for coursework submissions.
+            </div>
+            <p class="calc-breakdown" id="calc-output-breakdown">
+              Mathematical trace will appear once valid numbers are detected.
+            </p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-col">
+          <span class="footer-brand">WanderLux Travel Agency</span>
+          <p>A travel agency — handcrafted holidays from our Melbourne HQ for travellers across Australia and beyond.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <p class="footer-contact-line">
+            Level 10, 456 Collins Street<br />
+            Melbourne VIC 3000<br />
+            Australia
+          </p>
+          <p class="footer-contact-line"><strong>Phone:</strong> <a href="tel:+61450290914">+61 450 290 914</a></p>
+          <p class="footer-contact-line"><strong>Email:</strong> <a href="mailto:satanijekil2002@gmail.com">satanijekil2002@gmail.com</a></p>
+          <p class="footer-hours">Business hours: Mon–Fri 09:00–18:00 AEST · Sat: limited support</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="services.html">Destinations</a></li>
+            <li><a href="calculator.html">Trip calculator</a></li>
+            <li><a href="appointment.html">Appointments</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="container footer-bottom">&copy; <span id="footer-year"></span> WanderLux Travel Agency · Australia</div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/calculator.js" defer></script>
+  </body>
+</html>
