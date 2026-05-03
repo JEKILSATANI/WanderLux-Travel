@@ -75,28 +75,30 @@
           </p>
         </header>
 
-        <form id="appointment-form" class="form-shell form-shell--wide" novalidate>
+        <form id="appointment-form-emailjs" class="form-shell form-shell--wide" novalidate>
+          <input type="hidden" name="to_name" value="WanderLux Melbourne" />
+
           <div class="form-row">
             <label for="appt-name">Full name</label>
-            <input id="appt-name" name="name" type="text" autocomplete="name" maxlength="120" required placeholder="Your name" />
+            <input id="appt-name" name="from_name" type="text" autocomplete="name" maxlength="120" required placeholder="Your name" />
             <p class="field-error" aria-live="polite"></p>
           </div>
 
           <div class="form-row">
             <label for="appt-email">Email address</label>
-            <input id="appt-email" name="email" type="email" autocomplete="email" required placeholder="Your email" />
+            <input id="appt-email" name="reply_to" type="email" autocomplete="email" required placeholder="Your email" />
             <p class="field-error" aria-live="polite"></p>
           </div>
 
           <div class="form-row">
             <label for="appt-phone">Phone number</label>
-            <input id="appt-phone" name="phone" type="tel" autocomplete="tel" placeholder="+61 450 290 914" />
+            <input id="appt-phone" name="phone" type="tel" autocomplete="tel" placeholder="+61 450 290 914" required />
             <p class="field-error" aria-live="polite"></p>
           </div>
 
           <div class="form-row">
             <label for="appt-date">Preferred consultation date</label>
-            <input id="appt-date" name="date" type="date" />
+            <input id="appt-date" name="date" type="date" required />
             <p class="field-error" aria-live="polite"></p>
           </div>
 
@@ -106,7 +108,10 @@
             <p class="field-error" aria-live="polite"></p>
           </div>
 
-          <button type="submit" class="btn btn-primary btn-block">Submit appointment request</button>
+          <button type="submit" id="appointment-submit-btn" class="btn btn-primary btn-block" aria-live="polite">
+            <span class="appointment-btn-spinner" aria-hidden="true"></span>
+            <span class="appointment-btn-label">Submit appointment request</span>
+          </button>
           <p id="appointment-status" class="form-status" tabindex="-1" aria-live="polite"></p>
         </form>
       </section>
@@ -148,6 +153,23 @@
       <div class="container footer-bottom">&copy; <span id="footer-year"></span> WanderLux Travel Agency · Australia</div>
     </footer>
 
+    <script>
+      window.WanderLuxEmailJS = {
+        publicKey: "N_nB_CUX9aP-wltT2",
+        serviceId: "service_qtpxhpq",
+        templateId: "template_x2gbljl"
+      };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+      try {
+        if (window.WanderLuxEmailJS && window.WanderLuxEmailJS.publicKey && typeof emailjs !== "undefined") {
+          emailjs.init({ publicKey: window.WanderLuxEmailJS.publicKey });
+        }
+      } catch (e) {
+        console.warn("EmailJS init skipped — add your public key.");
+      }
+    </script>
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
     <script src="js/main.js" defer></script>
   </body>

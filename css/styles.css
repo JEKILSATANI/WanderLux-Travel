@@ -479,6 +479,26 @@ h3 {
   animation: wl-spin 0.75s linear infinite;
 }
 
+/* Appointment form submit — spinner while EmailJS sends */
+.btn.appointment-sending {
+  position: relative;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.btn.appointment-sending .appointment-btn-spinner {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  margin-inline-end: 0.55em;
+  margin-bottom: 0.1em;
+  vertical-align: middle;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: wl-spin 0.75s linear infinite;
+}
+
 .btn .contact-btn-spinner {
   display: none;
 }

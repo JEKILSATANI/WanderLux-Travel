@@ -145,7 +145,7 @@
   }
 
   function initAppointmentForm() {
-    var form = document.getElementById("appointment-form");
+    var form = document.getElementById("appointment-form-emailjs");
     if (!form) return;
 
     var name = document.getElementById("appt-name");
@@ -154,6 +154,11 @@
     var date = document.getElementById("appt-date");
     var messageEl = document.getElementById("appt-message");
     var status = document.getElementById("appointment-status");
+
+    var cfg =
+      typeof window !== "undefined" && window.WanderLuxEmailJS
+        ? window.WanderLuxEmailJS
+        : { publicKey: "", serviceId: "", templateId: "" };
 
     if (date) {
       var today = new Date();
@@ -203,13 +208,65 @@
         showFieldError(messageEl, "Tell us briefly what you need (10+ characters).");
         valid = false;
       }
-      if (!valid || !status) return;
 
-      status.textContent =
-        "Thank you! Your consultation request looks sound — our team would normally follow up by phone or email within AEST business hours.";
-      status.className = "form-status visible success";
-      form.reset();
-      name.focus();
+      if (!valid) {
+        return;
+      }
+
+      var pk = cfg.publicKey || "";
+      var sid = cfg.serviceId || "";
+      var tid = cfg.templateId || "";
+
+      if (!pk || !sid || !tid || typeof emailjs === "undefined") {
+        setContactStatus(
+          status,
+          "success",
+          "Your details look valid — add EmailJS public key, service ID, and template ID in appointment.html to send for real. " +
+            "Never put your Gmail password in this site; connect Gmail only inside the EmailJS dashboard."
+        );
+        return;
+      }
+
+      var submitBtn = document.getElementById("appointment-submit-btn");
+
+      function setAppointmentSending(busy) {
+        if (!submitBtn) return;
+        submitBtn.disabled = !!busy;
+        submitBtn.classList.toggle("appointment-sending", !!busy);
+        submitBtn.setAttribute("aria-busy", busy ? "true" : "false");
+        var lab = submitBtn.querySelector(".appointment-btn-label");
+        if (lab) lab.textContent = busy ? "Submitting…" : "Submit appointment request";
+      }
+
+      function stopSendingThen(fn) {
+        setAppointmentSending(false);
+        if (typeof fn === "function") fn();
+      }
+
+      setAppointmentSending(true);
+
+      emailjs.sendForm(sid, tid, "#appointment-form-emailjs").then(
+        function () {
+          stopSendingThen(function () {
+            setContactStatus(
+              status,
+              "success",
+              "Thank you — your appointment request was sent. We typically follow up Mon–Fri during AEST business hours."
+            );
+            form.reset();
+            if (name) name.focus();
+          });
+        },
+        function () {
+          stopSendingThen(function () {
+            setContactStatus(
+              status,
+              "error",
+              "We could not send your request just now. Please email satanijekil2002@gmail.com directly."
+            );
+          });
+        }
+      );
     });
   }
 
