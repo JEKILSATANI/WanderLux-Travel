@@ -9,7 +9,7 @@
 - **Responsive layout** (Flexbox / Grid), sticky navigation & expanded **footer Contact** band on every page.
 - **Hero carousel**, **trip calculator** with **AUD** formatting (`en-AU`), validated **appointment** and **contact** forms.
 - **Google Map** embed centred on **456 Collins Street, Melbourne VIC 3000, Australia**.
-- **EmailJS** contact integration (public key only in source — **never** a Gmail password).
+- **EmailJS** integration for both **contact** and **appointment** forms (public key only in source — **never** a Gmail password).
 - Travel photography via **Unsplash**; **`images/`** holds only **`favicon.svg`** (referenced site-wide).
 
 ## 3. Pages Description
@@ -19,7 +19,7 @@
 | **index.html** | Hero carousel, Australia-based positioning, featured Sydney/Melbourne/Bali/Gold Coast-style cards, testimonials, CTAs. |
 | **services.html** | Services grid pitched to Australians (domestic + Bali routing). |
 | **calculator.html** | AUD trip estimator keyed to Aussie / Bali destinations. |
-| **appointment.html** | Appointment form plus inline Melbourne HQ contact echoes. |
+| **appointment.html** | Appointment request form with EmailJS wiring plus inline Melbourne HQ contact echoes. |
 | **about.html** | Mission / vision with Melbourne-founded narrative. |
 | **contact.html** | Full mandated address, phone, email, hours, map, EmailJS-ready form (**Name, Email, Phone, Message**). |
 
@@ -45,6 +45,16 @@ Illustrative example:
 ### Appointment form
 
 Validates **name**, **email**, **AU-friendly phone**, **future date**, and **message length**; inline `.field-error` messaging.
+
+### Appointment EmailJS integration
+
+Fields: **`from_name`**, **`reply_to`**, **`phone`**, **`date`**, **`message`**, plus hidden **`to_name`**.
+
+- **Validated** client-side before `emailjs.sendForm`.
+- Populate `window.WanderLuxEmailJS` in **`appointment.html`** with **`publicKey`**, **`serviceId`**, **`templateId`** from the EmailJS dashboard.
+- **Critically:** connect **Gmail (or SMTP) inside EmailJS** using the dashboard OAuth / service configuration. **Never** embed Gmail passwords anywhere in HTML, JavaScript, or Git — static sites cannot keep secrets anyway. If credentials were pasted into a chatbot or commit by mistake, **rotate the Gmail password** and regenerate keys.
+
+EmailJS template body should reference placeholders such as **`{{from_name}}`**, **`{{reply_to}}`**, **`{{phone}}`**, **`{{date}}`**, **`{{message}}`**, routing delivery to **`satanijekil2002@gmail.com`** as configured in EmailJS (**not** by hardcoding the password).
 
 ### Contact form (EmailJS)
 
@@ -95,7 +105,7 @@ Optional SSR/static includes for footer partials; optional persisted appointment
 ### EmailJS Activation
 
 1. Create EmailJS templates + Gmail service linkage in dashboard.
-2. Insert IDs into **`contact.html`** `window.WanderLuxEmailJS` object.
+2. Insert IDs into **`contact.html`** and **`appointment.html`** `window.WanderLuxEmailJS` objects.
 3. Test send → confirm **`satanijekil2002@gmail.com`** receives mail (check spam initially).
 
 ---
